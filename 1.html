@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hindi Marks Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid black;
+      text-align: center;
+      padding: 10px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .pass { color: green; font-weight: bold; }
+    .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>Hindi Marks Result (9th & 10th Standard)</h2>
+  <button onclick="generateResults()">Generate Sample Results</button>
+
+  <table id="resultTable" style="display:none;">
+    <tr>
+      <th>Standard</th>
+      <th>Roll No</th>
+      <th>Marks</th>
+      <th>Grade</th>
+      <th>Status</th>
+    </tr>
+    <!-- Rows will be generated here -->
+  </table>
+
+  <script>
+    // Function to assign grades
+    function getGrade(marks) {
+      if (marks >= 45) return "A+";
+      else if (marks >= 40) return "A";
+      else if (marks >= 35) return "B";
+      else if (marks >= 25) return "C";
+      else if (marks >= 17) return "D";
+      else return "F";
+    }
+
+    // Function to check Pass/Fail
+    function getStatus(marks) {
+      return marks >= 17 ? "<span class='pass'>PASS</span>" : "<span class='fail'>FAIL</span>";
+    }
+
+    // Generate sample data for 5 students in each standard
+    function generateResults() {
+      let students9 = [
+        { roll: "9A01", marks: 46 },
+        { roll: "9A02", marks: 38 },
+        { roll: "9A03", marks: 28 },
+        { roll: "9A04", marks: 15 },
+        { roll: "9A05", marks: 50 }
+      ];
+
+      let students10 = [
+        { roll: "10A01", marks: 44 },
+        { roll: "10A02", marks: 32 },
+        { roll: "10A03", marks: 18 },
+        { roll: "10A04", marks: 16 },
+        { roll: "10A05", marks: 48 }
+      ];
+
+      let table = document.getElementById("resultTable");
+      table.style.display = "table";
+
+      // Clear old rows (if button clicked again)
+      table.innerHTML = `
+        <tr>
+          <th>Standard</th>
+          <th>Roll No</th>
+          <th>Marks</th>
+          <th>Grade</th>
+          <th>Status</th>
+        </tr>
+      `;
+
+      // Add 9th Standard students
+      students9.forEach(s => {
+        table.innerHTML += `
+          <tr>
+            <td>9th Standard</td>
+            <td>${s.roll}</td>
+            <td>${s.marks}</td>
+            <td>${getGrade(s.marks)}</td>
+            <td>${getStatus(s.marks)}</td>
+          </tr>
+        `;
+      });
+
+      // Add 10th Standard students
+      students10.forEach(s => {
+        table.innerHTML += `
+          <tr>
+            <td>10th Standard</td>
+            <td>${s.roll}</td>
+            <td>${s.marks}</td>
+            <td>${getGrade(s.marks)}</td>
+            <td>${getStatus(s.marks)}</td>
+          </tr>
+        `;
+      });
+    }
+  </script>
+
+</body>
+</html>
